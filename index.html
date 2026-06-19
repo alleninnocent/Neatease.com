@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Strike Neon Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron',sans-serif;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 20% 20%, rgba(255,0,60,.15), transparent 25%),
+    radial-gradient(circle at 80% 50%, rgba(0,255,255,.15), transparent 25%);
+    animation:moveBg 8s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{transform:translateY(0);}
+    to{transform:translateY(-30px);}
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:#00ffff;
+    font-size:1.5rem;
+    text-shadow:0 0 10px #00ffff;
+}
+
+.neon-btn{
+    padding:10px 20px;
+    background:transparent;
+    color:#ff003c;
+    border:2px solid #ff003c;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.neon-btn:hover{
+    box-shadow:0 0 15px #ff003c,
+               0 0 30px #ff003c;
+    transform:scale(1.05);
+}
+
+/* Hero */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
+}
+
+.hero p{
+    margin-top:15px;
+    color:#ccc;
+}
+
+/* Search */
+.search-box{
+    display:flex;
+    justify-content:center;
+    margin:30px;
+}
+
+.search-box input{
+    width:350px;
+    padding:14px;
+    background:#111;
+    border:none;
+    color:white;
+    border-radius:12px;
+    box-shadow:0 0 10px #ff003c;
+    outline:none;
+}
+
+/* Stats */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,255,255,.2);
+}
+
+.stat-card h2{
+    color:#00ffff;
+}
+
+/* Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.1);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #ff003c;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card-content h3{
+    color:#00ffff;
+    margin-bottom:10px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#888;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">BLOOD STRIKE X</div>
+    <button class="neon-btn">PLAY NOW</button>
+</div>
+
+<div class="hero">
+    <h1>NEON STRIKE DASHBOARD</h1>
+    <p>Weapons • Operators • Stats • Leaderboards</p>
+</div>
+
+<div class="search-box">
+    <input type="text" id="search" placeholder="Search weapons or operators...">
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h2>120</h2>
+        <p>Wins</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>4.8</h2>
+        <p>K/D Ratio</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Legend</h2>
+        <p>Rank</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>12,500</h2>
+        <p>Kills</p>
+    </div>
+</div>
+>
+
+</div>
+
+<footer>
+© 2026 Neon Blood Strike Dashboard
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("keyup", () => {
+    const value = search.value.toLowerCase();
+
+    cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display =
+        text.includes(value) ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
+0<div class="cards" id="cards">
+
+    <div class="card">
+        <img src="YOUR_IMAGE_URL_HERE">
+        <div class="card-content">
+            <h3>Zero</h3>
+            <p>Stealth specialist with high mobility and tactical skills.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="YOUR_IMAGE_URL_HERE">
+        <div class="card-content">
+            <h3>Nova</h3>
+            <p>Recon operator focused on enemy detection and support.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="/storage/emulated/0/Pictures/Screenshots/Screenhot_20260619-040043_1.png">
+        <div class="card-content">
+            <h3>Volt</h3>
+            <p>Fast-paced striker with movement-enhancing abilities.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="YOUR_IMAGE_URL_HERE">
+        <div class="card-content">
+            <h3>Jet</h3>
+            <p>Aggressive frontline fighter built for quick engagements.</p>
+        </div>
+    </div>
+
+</div>
+<footer>@2026 BLOODSHOT|ALLENINNOCENT</footer>
